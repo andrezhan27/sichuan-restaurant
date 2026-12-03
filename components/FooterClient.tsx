@@ -18,7 +18,7 @@ export function FooterClient({ legalLinks }: { legalLinks: LegalLinks }) {
           <nav aria-label={t.navigation}>
             <Link href="/#menu">{t.menu}</Link>
             <Link href="/#contacts">{t.contacts}</Link>
-            <a href={restaurantInfo.phoneUrl}>{t.book}</a>
+            <Link href={restaurantInfo.reservationUrl}>{t.book}</Link>
           </nav>
         </div>
         <div className="footer-bottom">

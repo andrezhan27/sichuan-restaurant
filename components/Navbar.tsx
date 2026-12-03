@@ -81,9 +81,13 @@ export function Navbar() {
         </div>
         <div className="nav-actions">
           <LanguageSwitcher />
-          <a className="button button-small button-reserve" href={restaurantInfo.phoneUrl}>
+          <Link
+            className="button button-small button-reserve"
+            href={restaurantInfo.reservationUrl}
+            aria-current={pathname === restaurantInfo.reservationUrl ? "page" : undefined}
+          >
             {t.book}
-          </a>
+          </Link>
         </div>
         <button
           className="mobile-toggle"
@@ -107,9 +111,14 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a className="button button-reserve" href={restaurantInfo.phoneUrl} onClick={() => setIsOpen(false)}>
+          <Link
+            className="button button-reserve"
+            href={restaurantInfo.reservationUrl}
+            aria-current={pathname === restaurantInfo.reservationUrl ? "page" : undefined}
+            onClick={() => setIsOpen(false)}
+          >
             {t.book}
-          </a>
+          </Link>
           <LanguageSwitcher />
           </div>
         </div>

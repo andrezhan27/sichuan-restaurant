@@ -4,6 +4,7 @@ import { ambienceImages } from "@/data/landing";
 import { restaurantInfo } from "@/data/restaurant";
 import { localize, translations } from "@/data/translations";
 import Image from "next/image";
+import Link from "next/link";
 
 export function AmbienceMarquee() {
   const { language } = useLanguage();
@@ -19,7 +20,9 @@ export function AmbienceMarquee() {
           </div>
           <div className="section-heading-aside">
             <p>{t.intro} {pt ? "Luz quente, boa companhia e uma mesa à sua espera." : "Warm light, good company and a table waiting for you."}</p>
-            <a className="text-link" href={restaurantInfo.phoneUrl}>{pt ? "Reservar mesa" : "Book a table"}</a>
+            <Link className="text-link" href={restaurantInfo.reservationUrl}>
+              {pt ? "Reservar mesa" : "Book a table"}
+            </Link>
           </div>
         </div>
       </div>

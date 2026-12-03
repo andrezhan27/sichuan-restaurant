@@ -1,6 +1,6 @@
 # Sichuan Restaurant · 川渝印象
 
-Website for Sichuan Restaurant at Avenida Visconde de Valmor 15A, Lisbon. Built with Next.js, React, TypeScript and Tailwind CSS. Portuguese and English copy, continuously moving specialties and review carousels, a six-image ambience mosaic and direct phone reservations.
+Website for Sichuan Restaurant at Avenida Visconde de Valmor 15A, Lisbon. Built with Next.js, React, TypeScript and Tailwind CSS. Portuguese and English copy, continuously moving specialties and review carousels, a six-image ambience mosaic and online reservations.
 
 ## Development
 
@@ -25,7 +25,7 @@ The old menu PDF is retired and excluded in `.gitignore`. `npm run check:files` 
 
 The website runs without environment variables. To enable legal-document links, configure the Supabase URL and publishable key from `.env.example` and explicitly set `SUPABASE_RESTAURANT_ID` to this restaurant's record ID. No database query runs unless all three are set. The server reads `privacy_policy_url` and `terms_and_conditions_url` from the active `restaurants` row; links are cached for five minutes. No database records are created or changed by this website.
 
-Reservations use the restaurant's verified phone number. There is no third-party booking integration configured.
+The `/reservation` page loads the Intelis booking widget configured in `data/restaurant.ts`.
 
 ## Deployment
 

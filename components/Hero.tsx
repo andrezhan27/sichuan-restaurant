@@ -46,9 +46,9 @@ export function Hero() {
               {pt ? "Descobrir o menu" : "Discover the menu"}
               <ArrowRight size={17} />
             </Link>
-            <a className="button button-reserve" href={restaurantInfo.phoneUrl}>
+            <Link className="button button-reserve" href={restaurantInfo.reservationUrl}>
               {pt ? "Reservar mesa" : "Book a table"}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

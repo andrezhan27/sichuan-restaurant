@@ -11,6 +11,7 @@ export const restaurantInfo = {
     { en: "Lunch · 12:00 – 15:00", pt: "Almoço · 12:00 – 15:00" },
     { en: "Dinner · 18:30 – 23:00", pt: "Jantar · 18:30 – 23:00" },
   ] satisfies LocalizedText[],
-  reservationUrl: "tel:+351960017524",
+  reservationUrl: "/reservation",
+  reservationWidgetUrl: "https://reserve.intelis.pt/sichuan",
   complaintsBookUrl: "https://www.livroreclamacoes.pt/Inicio/",
 } as const;

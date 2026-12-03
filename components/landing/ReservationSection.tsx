@@ -3,6 +3,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { restaurantInfo } from "@/data/restaurant";
 import { localize, translations } from "@/data/translations";
 import { ArrowUpRight, Clock3, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 
 export function ReservationSection() {
   const { language } = useLanguage();
@@ -15,7 +16,9 @@ export function ReservationSection() {
           <p className="eyebrow">03 / {pt ? "À SUA ESPERA" : "COME ON IN"}</p>
           <h2>{pt ? "O seu lugar à mesa." : "A place at our table."}</h2>
           <p>{t.intro}</p>
-          <a className="button button-reserve visit-reserve-desktop" href={restaurantInfo.phoneUrl}>{pt ? "Reservar mesa" : "Book a table"}</a>
+          <Link className="button button-reserve visit-reserve-desktop" href={restaurantInfo.reservationUrl}>
+            {pt ? "Reservar mesa" : "Book a table"}
+          </Link>
           <span className="visit-seal" lang="zh" aria-hidden="true">川渝印象</span>
         </div>
         <div className="contact-panel">
@@ -42,10 +45,11 @@ export function ReservationSection() {
           <div className="contact-row">
             <Phone size={21} strokeWidth={1.3} aria-hidden="true" />
             <div>
-              <h3>{pt ? "Contacto e reservas" : "Contact & reservations"}</h3>
+              <h3>{pt ? "Contacto" : "Contact"}</h3>
               <a className="contact-number" href={restaurantInfo.phoneUrl}>{restaurantInfo.phone}</a>
-              <p className="hours-note">{pt ? "Ligue-nos. Tratamos da sua mesa." : "Give us a call. We’ll take care of your table."}</p>
-              <a className="button button-reserve visit-reserve-mobile" href={restaurantInfo.phoneUrl}>{pt ? "Reservar mesa" : "Book a table"}</a>
+              <Link className="button button-reserve visit-reserve-mobile" href={restaurantInfo.reservationUrl}>
+                {pt ? "Reservar mesa" : "Book a table"}
+              </Link>
             </div>
           </div>
         </div>

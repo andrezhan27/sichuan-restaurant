@@ -105,8 +105,8 @@ const copy = {
       pt: "Boa companhia. Muito sabor.",
     },
     intro: {
-      en: "Bring your appetite. Call us to arrange your table and confirm availability.",
-      pt: "Traga o apetite. Ligue-nos para reservar a sua mesa e confirmar a disponibilidade.",
+      en: "Check availability and book your table online.",
+      pt: "Consulte a disponibilidade e reserve a sua mesa online.",
     },
     date: {
       en: "Date",
