@@ -34,15 +34,17 @@ export function AmbienceMarquee() {
                 src={photo.src}
                 alt={localize(photo.alt, language)}
                 fill
-                loading="eager"
                 style={{ objectPosition: photo.objectPosition }}
                 sizes={[
                   "(max-width: 600px) 100vw, (min-width: 1632px) 667px, 42vw",
-                  "(max-width: 600px) 50vw, (min-width: 1632px) 933px, 59vw",
-                  "(max-width: 600px) 50vw, (min-width: 1632px) 533px, 34vw",
-                  "(max-width: 600px) 100vw, (min-width: 1632px) 1067px, 67vw",
-                  "(max-width: 600px) 50vw, (min-width: 1632px) 933px, 59vw",
-                  "(max-width: 600px) 50vw, (min-width: 1632px) 667px, 42vw",
+                  "(max-width: 600px) 100vw, (min-width: 1632px) 533px, 34vw",
+                  "(max-width: 600px) 50vw, (min-width: 1632px) 400px, 25vw",
+                  "(max-width: 600px) 50vw, (min-width: 1632px) 400px, 25vw",
+                  "(max-width: 600px) 100vw, (min-width: 1632px) 800px, 50vw",
+                  "(max-width: 600px) 50vw, (min-width: 1632px) 400px, 25vw",
+                  "(max-width: 600px) 50vw, (min-width: 1632px) 400px, 25vw",
+                  "(max-width: 600px) 67vw, (min-width: 1632px) 800px, 50vw",
+                  "(max-width: 600px) 34vw, (min-width: 1632px) 400px, 25vw",
                 ][index]}
               />
             </figure>

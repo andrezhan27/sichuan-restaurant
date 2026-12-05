@@ -197,11 +197,11 @@ h2 {
 .ambience-mosaic {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: clamp(180px, 22vw, 320px) clamp(240px, 30vw, 440px) clamp(180px, 24vw, 350px);
+  grid-template-rows: clamp(180px, 29vw, 455px) repeat(2, clamp(200px, 32vw, 490px));
   grid-template-areas:
-    "photo1 photo1 photo1 photo1 photo1 photo2 photo2 photo2 photo2 photo2 photo2 photo2"
-    "photo3 photo3 photo3 photo3 photo4 photo4 photo4 photo4 photo4 photo4 photo4 photo4"
-    "photo5 photo5 photo5 photo5 photo5 photo5 photo5 photo6 photo6 photo6 photo6 photo6";
+    "photo1 photo1 photo1 photo1 photo1 photo2 photo2 photo2 photo2 photo3 photo3 photo3"
+    "photo4 photo4 photo4 photo5 photo5 photo5 photo5 photo5 photo5 photo6 photo6 photo6"
+    "photo7 photo7 photo7 photo8 photo8 photo8 photo8 photo8 photo8 photo9 photo9 photo9";
   gap: 4px;
 }
 .mosaic-tile { position: relative; min-width: 0; margin: 0; overflow: hidden; }
@@ -213,6 +213,9 @@ h2 {
 .mosaic-tile-4 { grid-area: photo4; }
 .mosaic-tile-5 { grid-area: photo5; }
 .mosaic-tile-6 { grid-area: photo6; }
+.mosaic-tile-7 { grid-area: photo7; }
+.mosaic-tile-8 { grid-area: photo8; }
+.mosaic-tile-9 { grid-area: photo9; }
 .image-caption { display: block; margin-top: 20px; font-size: 8px; letter-spacing: .2em; color: var(--muted); }
 .visit-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: 100px; align-items: center; }
 .visit-intro h2 { max-width: 400px; margin-top: 25px; }
@@ -347,11 +350,19 @@ h2 {
   .carousel-toolbar { margin-top: 24px; padding-top: 16px; }
   .ambience-gallery { width: calc(100% - 16px); }
   .ambience-mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 210px 190px 210px 190px;
-    grid-template-areas: "photo1 photo1" "photo2 photo3" "photo4 photo4" "photo5 photo6";
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "photo1 photo1 photo1 photo1 photo1 photo1"
+      "photo2 photo2 photo2 photo2 photo2 photo2"
+      "photo3 photo3 photo3 photo4 photo4 photo4"
+      "photo5 photo5 photo5 photo5 photo5 photo5"
+      "photo6 photo6 photo6 photo7 photo7 photo7"
+      "photo8 photo8 photo8 photo8 photo9 photo9";
     gap: 3px;
   }
+  .mosaic-tile-1, .mosaic-tile-2, .mosaic-tile-5, .mosaic-tile-8 { aspect-ratio: 4 / 3; }
+  .mosaic-tile-3, .mosaic-tile-6 { aspect-ratio: 3 / 4; }
   .image-caption { font-size: 7px; letter-spacing: .15em; }
   .visit-layout { grid-template-columns: 1fr; gap: 35px; }
   .visit-intro h2 { max-width: 320px; margin-top: 18px; }
