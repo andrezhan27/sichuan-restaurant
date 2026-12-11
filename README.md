@@ -23,7 +23,7 @@ The old menu PDF is retired and excluded in `.gitignore`. `npm run check:files` 
 
 ## Optional legal links
 
-The website runs without environment variables. To enable legal-document links, configure the Supabase URL and publishable key from `.env.example` and explicitly set `SUPABASE_RESTAURANT_ID` to this restaurant's record ID. No database query runs unless all three are set. The server reads `privacy_policy_url` and `terms_and_conditions_url` from the active `restaurants` row; links are cached for five minutes. No database records are created or changed by this website.
+The website runs without environment variables. To enable legal-document links, configure the Supabase URL and publishable key from `.env.example`. The server reads `privacy_policy_url` and `terms_and_conditions_url` from the `restaurants` row with `id = sichuan`. The Supabase anonymous role needs read access to those fields and that row. The footer displays available links beside Livro de Reclamações and caches the result for five minutes.
 
 The `/reservation` page loads the Intelis booking widget configured in `data/restaurant.ts`.
 
@@ -38,4 +38,4 @@ Import this GitHub repository into Vercel with these settings:
 - Build command: `npm run build`
 - Output directory: leave the framework default; do not override it to `public` or `out`.
 
-No environment variables are required for the website to build and run. To show the optional legal links, add all three variables from `.env.example` to the relevant Vercel environments and redeploy. Keep `.env.local` and `.vercel` untracked. Use `npm start` to smoke-test the production build locally. This checkout does not itself create or deploy a Vercel project.
+No environment variables are required for the website to build and run. To show the optional legal links, add both variables from `.env.example` to the relevant Vercel environments and redeploy. Keep `.env.local` and `.vercel` untracked. Use `npm start` to smoke-test the production build locally. This checkout does not itself create or deploy a Vercel project.

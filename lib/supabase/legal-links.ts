@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { normalizeLegalLinks, type LegalLinks } from "@/lib/legal-links";
 import { unstable_cache } from "next/cache";
 
-const RESTAURANT_ID = process.env.SUPABASE_RESTAURANT_ID;
+const RESTAURANT_ID = "sichuan";
 const LEGAL_LINKS_REVALIDATE_SECONDS = 300;
 
 const emptyLegalLinks: LegalLinks = {
@@ -17,7 +17,7 @@ const fetchLegalLinks = unstable_cache(
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
-    if (!supabaseUrl || !publishableKey || !RESTAURANT_ID) {
+    if (!supabaseUrl || !publishableKey) {
       return emptyLegalLinks;
     }
 
@@ -34,8 +34,6 @@ const fetchLegalLinks = unstable_cache(
         .from("restaurants")
         .select("privacy_policy_url,terms_and_conditions_url")
         .eq("id", RESTAURANT_ID)
-        .eq("active", true)
-        .eq("booking_widget_enabled", true)
         .maybeSingle();
 
       if (error || !data) {
@@ -47,7 +45,7 @@ const fetchLegalLinks = unstable_cache(
       return emptyLegalLinks;
     }
   },
-  ["sichuan-restaurant-legal-links", RESTAURANT_ID ?? "unconfigured"],
+  ["sichuan-restaurant-legal-links", RESTAURANT_ID],
   { revalidate: LEGAL_LINKS_REVALIDATE_SECONDS },
 );
 
